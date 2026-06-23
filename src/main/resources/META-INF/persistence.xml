@@ -1,0 +1,31 @@
+<persistence xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
+             version="2.0">
+
+    <persistence-unit name="exercitando-jpa">
+        <description>Unidade de Persistencia Exercitanto Jpa</description>
+
+        <!-- MAPEANDO a classe para que o Hibernate consiga realizar operações no banco-->
+        <class>model.Cliente</class>
+
+        <properties>
+            <!-- Url para o banco de dados -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/exercitando-jpa" />
+
+            <!-- Usuario -->
+            <property name="jakarta.persistence.jdbc.user" value="postgres" />
+
+            <!-- Senha -->
+            <property name="jakarta.persistence.jdbc.password" value="admin" />
+
+            <!-- Exporta automaticamente as classes para o banco de dados (cria as tabelas) value tem que ser igual a create-->
+            <property name="jakarta.persistence.schema-generation.database.action" value="update" />
+
+            <property name="hibernate.show_sql" value="true" /> <!-- Exibe ou nao o sql no terminal -->
+            <property name="hibernate.format_sql" value="true" /> <!-- Formata ou nao o sql no terminal -->
+            <property name="hibernate.highlight_sql" value="true" /> <!-- Coloca cor ou nao o sql no terminal -->
+        </properties>
+    </persistence-unit>
+
+</persistence>
